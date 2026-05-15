@@ -22,7 +22,7 @@ public class CalculadoraControlador {
             double resultado = 0;
             String simbolo = "";
 
-            if (operacion.equals("sumar")) {
+            if (operacion.equals("suma")) {
                 resultado = o.suma(a, b);
                 simbolo = "+";
             }
