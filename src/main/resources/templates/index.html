@@ -6,26 +6,33 @@
 </head>
 <body>
     <h2>Calculadora de Operaciones</h2>
-
-    <form action="/operacion" method="post">
-
-        <input type="number" step="any" name="num1" required>
-        <input type="number" step="any" name="num2" required>
-
-        <button type="submit" name="operacion" value="suma">Suma</button>
-        <button type="submit" name="operacion" value="resta">Resta</button>
-
+    <h3>Elige una operación para comenzar:</h3>
+    <form action="/elegir" method="post">
+        <button name="operacion" value="suma">Suma</button>
+        <button name="operacion" value="resta">Resta</button>
     </form>
+    <hr>
+    <div th:if="${operacion != null}">
+        <p>Ingresa los números de tu operación:</p>
+        <form action="/operacion" method="post">
+            <input type="number" step="any" name="num1" th:value="${n1}" required placeholder="Número 1">
+        
+            <span th:text="${sim}"></span>
+        
+            <input type="number" step="any" name="num2" th:value="${n2}" required placeholder="Número 2">
+        
+            <span> = </span>
 
-    <div th:if="${res != null}" >
-        <span th:text="${n1}"></span>
-        <span th:text="${sim}"></span>
-        <span th:text="${n2}"></span>
-        <span> = </span>
-        <span th:text="${res}"></span>
+            <strong th:if="${res != null}" th:text="${res}"></strong>
 
+            <input type="hidden" name="operacion" th:value="${operacion}">
+            <br><br>        
+            <button type="submit">Calcular</button>
+        </form>
+    </div>
+
+    <div th:if="${res != null}">
         <p th:text="${msj} + ${res}"></p>
-
     </div>
 
 </body>

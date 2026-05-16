@@ -14,6 +14,20 @@ public class CalculadoraControlador {
         return "index";
     }
 
+    @PostMapping("/elegir")
+    public String elegirOperacion(@RequestParam("operacion") String operacion, Model model){
+
+        model.addAttribute("operacion", operacion);
+        String simbolo;
+            if (operacion.equals("suma")) {
+                simbolo = "+";
+            } else {
+                simbolo = "-";
+            }
+        model.addAttribute("sim", simbolo);
+        return "index";
+    }
+
     @PostMapping("/operacion")
     public String calcular(@RequestParam("num1") double a,
         @RequestParam("num2") double b, @RequestParam("operacion") String operacion, Model model){
@@ -34,6 +48,7 @@ public class CalculadoraControlador {
 
             model.addAttribute("res", resultado);
             model.addAttribute("sim", simbolo);
+            model.addAttribute("operacion", operacion);
             model.addAttribute("n1", a);
             model.addAttribute("n2", b);
             
